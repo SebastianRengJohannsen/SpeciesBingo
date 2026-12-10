@@ -164,59 +164,83 @@ speciesModal.addEventListener('click', (event) => {
 	if (event.target === speciesModal) speciesModal.close();
 });
 
-const compareCard = document.getElementById('compareCard');
-const compareText = {
-	lawn: {
-		eyebrow: 'The familiar default',
-		title: 'Conventional lawn',
-		description: 'A short lawn can feel tidy and controlled. With little food or cover, it offers fewer places for local wildlife to feed and shelter.',
-		visual: '⛳', label: 'SHORT & TIDY',
-		stats: [
-			'Often mowed frequently through the growing season',
-			'Few flowering plants left to feed pollinators',
-			'Little cover for insects and other small wildlife'
-		]
+const habitatStages = [
+	{
+		percent: 0,
+		eyebrow: 'Stage 01 · Frequently cut',
+		title: 'A tidy lawn, a sparse habitat',
+		description: 'Frequent mowing keeps grass short and removes flowers before they can feed pollinators. Few stems or leafy corners remain for small wildlife to shelter in.',
+		caption: 'SHORT & TIDY',
+		facts: ['Few flowers for nectar and pollen', 'Repeated cutting disrupts flowering cycles', 'Little cover for insects and other small wildlife'],
+		note: 'Start small: leave one sunny corner uncut for a few weeks.'
 	},
-	wild: {
-		eyebrow: 'A little room for nature',
-		title: 'Wild by intent',
-		description: 'A few deliberate changes can add flowers, shelter, and seasonal food while clear paths and edges keep the space welcoming.',
-		visual: '🌼', label: 'FLOWERS & COVER',
-		stats: [
-			'Mow paths and selected edges; let other areas grow',
-			'Flowers offer nectar, pollen, and seeds in season',
-			'Long grass and woody corners add places to shelter'
-		]
+	{
+		percent: 25,
+		eyebrow: 'Stage 02 · Edges left to grow',
+		title: 'Shelter begins at the edges',
+		description: 'A longer margin gives small invertebrates cover and lets low-growing flowers open. A mown path keeps the space welcoming and easy to navigate.',
+		caption: 'ROOM AT THE EDGES',
+		facts: ['More hiding places near boundaries', 'Early flowers offer a first forage stop', 'Mown paths keep access clear'],
+		note: 'Keep paths and sightlines neat while easing back on mowing at the edges.'
+	},
+	{
+		percent: 50,
+		eyebrow: 'Stage 03 · Flowers in bloom',
+		title: 'Flowers bring the visitors',
+		description: 'When plants are allowed to flower, bees, hoverflies, and butterflies can find nectar and pollen. More flower types can extend food availability across the season.',
+		caption: 'FLOWERS & FORAGERS',
+		facts: ['Nectar and pollen feed visiting insects', 'Different bloom times stretch the food supply', 'Insects draw birds and other wildlife to forage'],
+		note: 'Choose a mix of locally suitable flowers with staggered bloom times.'
+	},
+	{
+		percent: 75,
+		eyebrow: 'Stage 04 · Meadow structure',
+		title: 'Stems become places to live',
+		description: 'Taller, varied vegetation creates layers: leaves for caterpillars, seed heads for birds, and cool spaces at ground level. Less frequent cutting lets these structures persist.',
+		caption: 'TALL GRASS & SEED',
+		facts: ['Leaves can host caterpillars and other larvae', 'Seed heads provide food later in the year', 'Dense cover gives small animals places to hide'],
+		note: 'Cut in sections and leave some stems standing through winter.'
+	},
+	{
+		percent: 100,
+		eyebrow: 'Stage 05 · A wilder patch',
+		title: 'A patch becomes a small refuge',
+		description: 'Flowers, standing stems, and undisturbed ground offer a richer mix of food and shelter. Wildlife benefits most when these patches connect with other green spaces nearby.',
+		caption: 'A LIVING REFUGE',
+		facts: ['More varied plants support more life stages', 'Leaf litter and stems provide overwintering places', 'Connected gardens help wildlife move through the neighborhood'],
+		note: 'Keep a few clear edges, and leave the rest to change with the seasons.'
 	}
-};
+];
 
-document.querySelectorAll('[data-view]').forEach((button) => {
-	button.addEventListener('click', () => {
-		const view = button.dataset.view;
-		const content = compareText[view];
+const wildnessSlider = document.getElementById('wildnessSlider');
+const wildnessReadout = document.getElementById('wildnessReadout');
+const compareVisual = document.getElementById('compareVisual');
+const compareStats = document.getElementById('compareStats');
 
-		document.querySelectorAll('[data-view]').forEach((viewButton) => {
-			const isActive = viewButton === button;
-			viewButton.classList.toggle('active', isActive);
-			viewButton.setAttribute('aria-pressed', String(isActive));
-		});
+function updateHabitat() {
+	const percent = Number(wildnessSlider.value);
+	const stageIndex = Math.round(percent / 25);
+	const stage = habitatStages[stageIndex];
 
-		compareCard.dataset.view = view;
-		document.getElementById('compareEyebrow').textContent = content.eyebrow;
-		document.getElementById('compareTitle').textContent = content.title;
-		document.getElementById('compareDesc').textContent = content.description;
-		document.getElementById('compareVisual').classList.toggle('wild', view === 'wild');
-		document.querySelector('#compareVisual span').textContent = content.visual;
-		document.querySelector('#compareVisual small').textContent = content.label;
+	wildnessReadout.value = `${percent}% wild`;
+	wildnessSlider.setAttribute('aria-valuetext', `${percent} percent wild`);
+	wildnessSlider.style.setProperty('--range-progress', `${percent}%`);
+	compareVisual.style.setProperty('--wildness', String(percent / 100));
+	compareVisual.dataset.stage = String(stageIndex);
+	document.getElementById('visualCaption').textContent = stage.caption;
+	document.getElementById('compareEyebrow').textContent = stage.eyebrow;
+	document.getElementById('compareTitle').textContent = stage.title;
+	document.getElementById('compareDesc').textContent = stage.description;
+	document.getElementById('compareNote').lastChild.textContent = ` ${stage.note}`;
+	compareStats.replaceChildren(...stage.facts.map((fact) => {
+		const listItem = document.createElement('li');
+		listItem.textContent = fact;
+		return listItem;
+	}));
+}
 
-		const stats = document.getElementById('compareStats');
-		stats.replaceChildren(...content.stats.map((item) => {
-			const listItem = document.createElement('li');
-			listItem.textContent = item;
-			return listItem;
-		}));
-	});
-});
+wildnessSlider.addEventListener('input', updateHabitat);
+updateHabitat();
 
 const signNameInput = document.getElementById('signNameInput');
 const signMessageSelect = document.getElementById('signMessageSelect');

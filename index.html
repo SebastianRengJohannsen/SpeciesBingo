@@ -119,20 +119,31 @@
 					<p>Keep a tidy frame for people and leave a wilder patch for the many lives that share the space.</p>
 				</div>
 				<div class="compare-layout">
-					<div class="compare-controls" role="group" aria-label="Choose a garden style">
-						<button class="view-btn active" id="btnLawn" type="button" data-view="lawn" aria-pressed="true"><span aria-hidden="true">✂</span> Manicured lawn</button>
-						<button class="view-btn" id="btnWild" type="button" data-view="wild" aria-pressed="false"><span aria-hidden="true">✿</span> Wild by intent</button>
+					<div class="habitat-slider-panel">
+						<div class="slider-heading">
+							<label for="wildnessSlider">Let the vegetation grow</label>
+							<output id="wildnessReadout" for="wildnessSlider">0% wild</output>
+						</div>
+						<input class="wildness-slider" type="range" id="wildnessSlider" min="0" max="100" step="25" value="0" aria-describedby="wildnessScale" aria-valuetext="0 percent wild">
+						<div class="slider-scale" id="wildnessScale"><span>Frequently mown</span><span>Wild by intent</span></div>
+						<div class="slider-stages" aria-hidden="true"><span>Short lawn</span><span>Edges</span><span>Flowers</span><span>Meadow</span><span>Habitat</span></div>
 					</div>
 					<div class="compare-card" id="compareCard" data-view="lawn">
-						<div class="visual-box lawn" id="compareVisual" aria-hidden="true"><span>⛳</span><small>SHORT &amp; TIDY</small></div>
-						<div class="compare-info">
+						<div class="visual-box" id="compareVisual" style="--wildness: 0" aria-hidden="true">
+							<span class="visual-sun"></span>
+							<div class="visual-grass"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+							<div class="visual-flowers"><i></i><i></i><i></i><i></i><i></i></div>
+							<span class="visual-butterfly">✦</span>
+							<small id="visualCaption">SHORT &amp; TIDY</small>
+						</div>
+						<div class="compare-info" aria-live="polite" aria-atomic="true">
 							<p class="eyebrow" id="compareEyebrow">The familiar default</p>
 							<h3 id="compareTitle">Conventional lawn</h3>
 							<p id="compareDesc">A short lawn can feel tidy and controlled. With little food or cover, it offers fewer places for local wildlife to feed and shelter.</p>
 							<ul class="stat-list" id="compareStats"><li>Often mowed frequently through the growing season</li><li>Few flowering plants left to feed pollinators</li><li>Little cover for insects and other small wildlife</li></ul>
 						</div>
 					</div>
-					<p class="compare-note"><span aria-hidden="true">↳</span> Try mowing paths and edges, then let a patch flower and set seed.</p>
+					<p class="compare-note" id="compareNote"><span aria-hidden="true">↳</span> Try mowing paths and edges, then let a patch flower and set seed.</p>
 				</div>
 			</section>
 
