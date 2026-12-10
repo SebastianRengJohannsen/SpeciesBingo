@@ -1,14 +1,165 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="artifact-type" content="narrative">
-<meta name="design-style" content="canopy">
-<title>From Eww to Aha! — Urban Species Bingo &amp; Bug Explorer</title>
-<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<main class="page-grid">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="theme-color" content="#f4f3e8">
+		<title>Vild med Vilje: Urban Explorer</title>
+		<meta name="description" content="Discover everyday biodiversity superheroes in your neighborhood and make room for urban wildlife.">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="style.css">
+		<script src="script.js" defer></script>
+	</head>
+	<body>
+		<header class="site-header">
+			<a class="wordmark" href="#top" aria-label="Vild med Vilje Urban Explorer home">
+				<span class="wordmark-mark" aria-hidden="true">✳</span>
+				<span>Vild med Vilje <span class="wordmark-light">/ Urban Explorer</span></span>
+			</a>
+			<span class="header-note">A neighborhood field guide</span>
+		</header>
+
+		<main class="page-shell" id="top">
+			<section class="intro" aria-labelledby="page-title">
+				<div class="intro-copy">
+					<p class="eyebrow">A little more wild, right outside</p>
+					<h1 id="page-title">Meet your<br><span>neighborhood allies.</span></h1>
+					<p class="intro-lede">Discover everyday biodiversity superheroes and find small ways to make room for nature where you live.</p>
+				</div>
+				<div class="score-panel" aria-live="polite">
+					<div class="score-line"><span>Species spotted</span><strong><span id="score">0</span><span class="score-total"> / 9</span></strong></div>
+					<div class="progress-bar-bg" role="progressbar" aria-label="Species found" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" id="progressBar">
+						<div class="progress-bar-fill" id="progressFill"></div>
+					</div>
+					<span class="score-hint" id="scoreHint">Your first discovery is waiting.</span>
+				</div>
+				<div class="intro-stamp" aria-hidden="true"><span>NOTICE</span><strong>the<br>small<br>things</strong><i>✳</i></div>
+			</section>
+
+			<nav class="tab-bar" aria-label="Explorer sections" role="tablist">
+				<button class="tab-btn active" id="tab-bingo" type="button" role="tab" aria-selected="true" aria-controls="bingoTab" data-tab="bingoTab"><span aria-hidden="true">◎</span> Species Bingo</button>
+				<button class="tab-btn" id="tab-compare" type="button" role="tab" aria-selected="false" aria-controls="compareTab" data-tab="compareTab"><span aria-hidden="true">⌁</span> Lawn vs. Wild</button>
+				<button class="tab-btn" id="tab-sign" type="button" role="tab" aria-selected="false" aria-controls="signTab" data-tab="signTab"><span aria-hidden="true">▤</span> Custom Sign Builder</button>
+			</nav>
+
+			<section id="bingoTab" class="section-block active" role="tabpanel" aria-labelledby="tab-bingo">
+				<div class="section-heading">
+					<div><p class="eyebrow">01 / Look closer</p><h2>Neighborhood species bingo</h2></div>
+					<p>Mark a find or open its field note. There’s more to every little neighbor than first meets the eye.</p>
+				</div>
+				<div class="bingo-grid" id="bingoGrid">
+					<article class="card" data-id="1">
+						<div class="card-topline"><span class="card-number">01</span><span class="card-icon" aria-hidden="true">🕷️</span></div>
+						<h3>Mejer <span>(Harvestman)</span></h3><p class="card-tagline">The gentle garden rover</p>
+						<div class="btn-row"><button class="btn btn-find" type="button" data-action="find">Mark Found</button><button class="btn btn-info" type="button" data-action="info">Explore Fact <span aria-hidden="true">↗</span></button></div>
+					</article>
+					<article class="card" data-id="2">
+						<div class="card-topline"><span class="card-number">02</span><span class="card-icon" aria-hidden="true">🐞</span></div>
+						<h3>Bispetæge <span>(Shield bug)</span></h3><p class="card-tagline">A bite-sized bird banquet</p>
+						<div class="btn-row"><button class="btn btn-find" type="button" data-action="find">Mark Found</button><button class="btn btn-info" type="button" data-action="info">Explore Fact <span aria-hidden="true">↗</span></button></div>
+					</article>
+					<article class="card" data-id="3">
+						<div class="card-topline"><span class="card-number">03</span><span class="card-icon" aria-hidden="true">🪵</span></div>
+						<h3>Kvashegn <span>(Brushwood)</span></h3><p class="card-tagline">A five-star insect hotel</p>
+						<div class="btn-row"><button class="btn btn-find" type="button" data-action="find">Mark Found</button><button class="btn btn-info" type="button" data-action="info">Explore Fact <span aria-hidden="true">↗</span></button></div>
+					</article>
+					<article class="card" data-id="4">
+						<div class="card-topline"><span class="card-number">04</span><span class="card-icon" aria-hidden="true">🪲</span></div>
+						<h3>Kardinalbille <span>(Cardinal beetle)</span></h3><p class="card-tagline">Deadwood’s tiny defender</p>
+						<div class="btn-row"><button class="btn btn-find" type="button" data-action="find">Mark Found</button><button class="btn btn-info" type="button" data-action="info">Explore Fact <span aria-hidden="true">↗</span></button></div>
+					</article>
+					<article class="card" data-id="5">
+						<div class="card-topline"><span class="card-number">05</span><span class="card-icon" aria-hidden="true">🌾</span></div>
+						<h3>Højt græs <span>(Tall grass)</span></h3><p class="card-tagline">A sheltered pollinator route</p>
+						<div class="btn-row"><button class="btn btn-find" type="button" data-action="find">Mark Found</button><button class="btn btn-info" type="button" data-action="info">Explore Fact <span aria-hidden="true">↗</span></button></div>
+					</article>
+					<article class="card" data-id="6">
+						<div class="card-topline"><span class="card-number">06</span><span class="card-icon" aria-hidden="true">🪱</span></div>
+						<h3>Regnorm <span>(Earthworm)</span></h3><p class="card-tagline">The soil’s quiet engineer</p>
+						<div class="btn-row"><button class="btn btn-find" type="button" data-action="find">Mark Found</button><button class="btn btn-info" type="button" data-action="info">Explore Fact <span aria-hidden="true">↗</span></button></div>
+					</article>
+					<article class="card" data-id="7">
+						<div class="card-topline"><span class="card-number">07</span><span class="card-icon" aria-hidden="true">🌼</span></div>
+						<h3>Mælkebøtte <span>(Dandelion)</span></h3><p class="card-tagline">An early-season pit stop</p>
+						<div class="btn-row"><button class="btn btn-find" type="button" data-action="find">Mark Found</button><button class="btn btn-info" type="button" data-action="info">Explore Fact <span aria-hidden="true">↗</span></button></div>
+					</article>
+					<article class="card" data-id="8">
+						<div class="card-topline"><span class="card-number">08</span><span class="card-icon" aria-hidden="true">🪳</span></div>
+						<h3>Bænkebider <span>(Woodlouse)</span></h3><p class="card-tagline">The leaf-litter recycler</p>
+						<div class="btn-row"><button class="btn btn-find" type="button" data-action="find">Mark Found</button><button class="btn btn-info" type="button" data-action="info">Explore Fact <span aria-hidden="true">↗</span></button></div>
+					</article>
+					<article class="card" data-id="9">
+						<div class="card-topline"><span class="card-number">09</span><span class="card-icon" aria-hidden="true">🦔</span></div>
+						<h3>Pindsvin <span>(Hedgehog)</span></h3><p class="card-tagline">A night-time garden visitor</p>
+						<div class="btn-row"><button class="btn btn-find" type="button" data-action="find">Mark Found</button><button class="btn btn-info" type="button" data-action="info">Explore Fact <span aria-hidden="true">↗</span></button></div>
+					</article>
+				</div>
+			</section>
+
+			<section id="compareTab" class="section-block" role="tabpanel" aria-labelledby="tab-compare" hidden>
+				<div class="section-heading">
+					<div><p class="eyebrow">02 / Shift the view</p><h2>A lawn can make room</h2></div>
+					<p>Keep a tidy frame for people and leave a wilder patch for the many lives that share the space.</p>
+				</div>
+				<div class="compare-layout">
+					<div class="compare-controls" role="group" aria-label="Choose a garden style">
+						<button class="view-btn active" id="btnLawn" type="button" data-view="lawn" aria-pressed="true"><span aria-hidden="true">✂</span> Manicured lawn</button>
+						<button class="view-btn" id="btnWild" type="button" data-view="wild" aria-pressed="false"><span aria-hidden="true">✿</span> Wild by intent</button>
+					</div>
+					<div class="compare-card" id="compareCard" data-view="lawn">
+						<div class="visual-box lawn" id="compareVisual" aria-hidden="true"><span>⛳</span><small>SHORT &amp; TIDY</small></div>
+						<div class="compare-info">
+							<p class="eyebrow" id="compareEyebrow">The familiar default</p>
+							<h3 id="compareTitle">Conventional lawn</h3>
+							<p id="compareDesc">A short lawn can feel tidy and controlled. With little food or cover, it offers fewer places for local wildlife to feed and shelter.</p>
+							<ul class="stat-list" id="compareStats"><li>Often mowed frequently through the growing season</li><li>Few flowering plants left to feed pollinators</li><li>Little cover for insects and other small wildlife</li></ul>
+						</div>
+					</div>
+					<p class="compare-note"><span aria-hidden="true">↳</span> Try mowing paths and edges, then let a patch flower and set seed.</p>
+				</div>
+			</section>
+
+			<section id="signTab" class="section-block" role="tabpanel" aria-labelledby="tab-sign" hidden>
+				<div class="section-heading">
+					<div><p class="eyebrow">03 / Share the intention</p><h2>Make wildness legible</h2></div>
+					<p>A simple sign tells neighbors that a wilder corner is cared for, not forgotten.</p>
+				</div>
+				<div class="sign-builder-layout">
+					<form class="form-box" id="signForm">
+						<label class="field-label" for="signNameInput">Garden or park name</label>
+						<input type="text" id="signNameInput" maxlength="48" value="Grønnebakken 14">
+						<label class="field-label" for="signMessageSelect">Sign message</label>
+						<select id="signMessageSelect">
+							<option value="Vild med Vilje — Plads til Natur">Vild med Vilje — Plads til Natur</option>
+							<option value="Here We Let Wildlife Flourish">Here We Let Wildlife Flourish</option>
+							<option value="5-Star Pollinator Hotel">5-Star Pollinator Hotel</option>
+						</select>
+						<button class="btn btn-find print-button" type="button" id="printSign"><span aria-hidden="true">▣</span> Print / Save Sign</button>
+						<p class="form-note">Your sign preview updates as you type.</p>
+					</form>
+					<article class="wooden-sign-preview" id="printableSign" aria-label="Sign preview">
+						<span class="sign-leaf" aria-hidden="true">❧</span>
+						<p class="sign-overline">THIS PLACE IS GROWING</p>
+						<h3>VILD MED VILJE</h3>
+						<p class="sign-name" id="signNamePreview">Grønnebakken 14</p>
+						<div class="sign-footer" id="signMessagePreview">Vild med Vilje — Plads til Natur</div>
+						<span class="sign-footnote">ROOM FOR NATURE. ROOM FOR EVERYONE.</span>
+					</article>
+				</div>
+			</section>
+
+			<footer class="page-footer"><span>✳</span> Notice the small things. Leave a little room.</footer>
+		</main>
+
+		<dialog class="species-modal" id="speciesModal" aria-labelledby="modalTitle">
+			<div class="modal-topline"><span class="eyebrow">FIELD NOTE / <span id="modalNumber">01</span></span><button class="modal-close" type="button" id="closeModal" aria-label="Close field note">×</button></div>
+			<div class="modal-heading"><span class="modal-icon" id="modalIcon" aria-hidden="true">🕷️</span><div><h2 id="modalTitle">Species name</h2><p id="modalSubtitle"></p></div></div>
+			<div class="modal-section"><h3>First impression <span>(“Eww!”)</span></h3><p id="mEww"></p></div>
+			<div class="modal-section aha-section"><h3>Ecological superpower <span>(“Aha!”)</span></h3><p id="mAha"></p></div>
+			<div class="modal-section"><h3>Try this at home</h3><p id="mTip"></p></div>
+			<p class="modal-source">Observe gently; leave living things where you find them.</p>
+		</dialog>
+	</body>
+</html>
