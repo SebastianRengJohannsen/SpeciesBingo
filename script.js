@@ -12,10 +12,10 @@ const speciesNotes = {
 		tip: 'Keep a mix of native plants and shrubs, and avoid using broad-spectrum pesticides.'
 	},
 	3: {
-		name: 'Kvashegn', subtitle: 'Brushwood habitat', icon: '🪵',
-		eww: 'A pile of branches can look untidy if we expect every corner to be clipped and clear.',
-		aha: 'A brushwood fence creates shelter and nesting places for insects, birds, and small mammals as the wood slowly breaks down.',
-		tip: 'Stack prunings in a stable, quiet corner. Keep a small gap at the base for wildlife to pass through.'
+		name: 'Jordhumle', subtitle: 'Buff-tailed bumblebee · Pollinator', icon: '🐝',
+		eww: 'A large, buzzing bee can feel intimidating when it flies close by.',
+		aha: 'Bumblebees pollinate many flowering plants as they collect nectar and pollen. They are generally focused on foraging, not people.',
+		tip: 'Grow a succession of flowers from spring to autumn, and leave a quiet patch where nests may be undisturbed.'
 	},
 	4: {
 		name: 'Kardinalbille', subtitle: 'Cardinal beetle', icon: '🪲',
@@ -52,9 +52,28 @@ const speciesNotes = {
 		eww: 'A hedgehog’s spines and nighttime rustling can be startling in a quiet garden.',
 		aha: 'Hedgehogs forage for invertebrates and need connected gardens with safe places to shelter and nest.',
 		tip: 'Leave a small passage under a fence, check long grass before mowing, and keep netting off the ground.'
+	},
+	10: {
+		name: 'Syvplettet mariehøne', subtitle: 'Seven-spot ladybird · Beetle', icon: '🐞',
+		eww: 'A bright red beetle may look like a pest among garden plants.',
+		aha: 'Both adult ladybirds and their larvae eat aphids, making them familiar allies in gardens and allotments.',
+		tip: 'Avoid broad-spectrum pesticides and grow a variety of plants to support beneficial insects.'
+	},
+	11: {
+		name: 'Dagpåfugleøje', subtitle: 'European peacock · Butterfly', icon: '🦋',
+		eww: 'Its dramatic eye-spots can look startling when the butterfly opens its wings.',
+		aha: 'Adults visit flowers for nectar. The caterpillars feed on nettles, an important host plant for this butterfly.',
+		tip: 'Allow a small sunny nettle patch at the edge of the garden and keep nectar-rich flowers blooming.'
+	},
+	12: {
+		name: 'Løbebille', subtitle: 'Ground beetle · Night hunter', icon: '🪲',
+		eww: 'Ground beetles are quick, shiny, and often appear unexpectedly under a pot or stone.',
+		aha: 'Many ground beetles hunt other invertebrates, including some garden pests, while sheltering in cool ground cover.',
+		tip: 'Leave a few stones, logs, or leaf-covered edges undisturbed for daytime shelter.'
 	}
 };
 
+const totalSpecies = Object.keys(speciesNotes).length;
 const foundSpecies = new Set();
 const tabButtons = document.querySelectorAll('[data-tab]');
 const tabPanels = document.querySelectorAll('[role="tabpanel"]');
@@ -63,7 +82,11 @@ const score = document.getElementById('score');
 const progressFill = document.getElementById('progressFill');
 const progressBar = document.getElementById('progressBar');
 const scoreHint = document.getElementById('scoreHint');
+const scoreTotal = document.getElementById('scoreTotal');
 const speciesModal = document.getElementById('speciesModal');
+
+scoreTotal.textContent = totalSpecies;
+progressBar.setAttribute('aria-valuemax', String(totalSpecies));
 
 tabButtons.forEach((button) => {
 	button.addEventListener('click', () => {
@@ -109,15 +132,16 @@ function toggleFind(id, card, button) {
 	button.textContent = isFound ? 'Found ✓' : 'Mark Found';
 	button.setAttribute('aria-pressed', String(isFound));
 	score.textContent = foundSpecies.size;
-	progressFill.style.width = `${(foundSpecies.size / Object.keys(speciesNotes).length) * 100}%`;
+	progressFill.style.width = `${(foundSpecies.size / totalSpecies) * 100}%`;
 	progressBar.setAttribute('aria-valuenow', String(foundSpecies.size));
 
-	if (foundSpecies.size === 9) {
+	if (foundSpecies.size === totalSpecies) {
 		scoreHint.textContent = 'Field guide complete. What will you notice next?';
 	} else if (foundSpecies.size === 0) {
 		scoreHint.textContent = 'Your first discovery is waiting.';
 	} else {
-		scoreHint.textContent = `${9 - foundSpecies.size} more ${9 - foundSpecies.size === 1 ? 'find' : 'finds'} to go.`;
+		const remainingFinds = totalSpecies - foundSpecies.size;
+		scoreHint.textContent = `${remainingFinds} more ${remainingFinds === 1 ? 'find' : 'finds'} to go.`;
 	}
 }
 
