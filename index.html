@@ -1,112 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vild med Vilje: Urban Species Bingo</title>
-    <!-- We will link our CSS file here in Step 2 -->
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="canopy">
+<title>From Eww to Aha! — Urban Species Bingo &amp; Bug Explorer</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-    <!-- Header Section -->
-    <header class="hero">
-        <h1>🌱 Vild med Vilje: Urban Species Bingo</h1>
-        <p class="subtitle">From "Eww!" to "Aha!" — Discover the ecological superheroes in your neighborhood.</p>
-        <div class="score-board">
-            <span>Species Found: <strong id="score">0</strong> / 9</span>
-        </div>
-    </header>
-
-    <!-- Bingo Grid -->
-    <main class="container">
-        <div class="bingo-grid" id="bingoGrid">
-
-            <!-- Card 1 -->
-            <div class="card" data-name="Harvestman (Mejer)" data-role="Natural pest control! Eats aphids and decaying organic matter without spinning webs.">
-                <div class="card-icon">🕷️</div>
-                <h3>Mejer</h3>
-                <p class="card-tagline">The Gentle Pest Controller</p>
-                <button class="check-btn">Mark Found</button>
-            </div>
-
-            <!-- Card 2 -->
-            <div class="card" data-name="Shield Bug (Bispetæge)" data-role="Sucks plant sap and serves as a vital food source for local songbirds.">
-                <div class="card-icon">🐞</div>
-                <h3>Bispetæge</h3>
-                <p class="card-tagline">Bird Food Champion</p>
-                <button class="check-btn">Mark Found</button>
-            </div>
-
-            <!-- Card 3 -->
-            <div class="card" data-name="Brushwood Hedge (Kvashegn)" data-role="A 5-star hotel for hedgehogs, beetles, and overwintering insects.">
-                <div class="card-icon">🪵</div>
-                <h3>Kvashegn</h3>
-                <p class="card-tagline">The Bug Hotel</p>
-                <button class="check-btn">Mark Found</button>
-            </div>
-
-            <!-- Card 4 -->
-            <div class="card" data-name="Red-Headed Cardinal Beetle" data-role="Larvae hunt wood-boring insects inside deadwood, keeping forests healthy.">
-                <div class="card-icon">🪲</div>
-                <h3>Kardinalbille</h3>
-                <p class="card-tagline">Deadwood Defender</p>
-                <button class="check-btn">Mark Found</button>
-            </div>
-
-            <!-- Card 5 -->
-            <div class="card" data-name="Unmown Grass Patch" data-role="Provides shelter and nectar paths for butterflies and wild bees.">
-                <div class="card-icon">🌾</div>
-                <h3>Højt Græs</h3>
-                <p class="card-tagline">The Nectar Highway</p>
-                <button class="check-btn">Mark Found</button>
-            </div>
-
-            <!-- Card 6 -->
-            <div class="card" data-name="Earthworm (Regnorm)" data-role="Aerates soil, digests organic waste, and builds nutrient-rich topsoil.">
-                <div class="card-icon">🪱</div>
-                <h3>Regnorm</h3>
-                <p class="card-tagline">Master Soil Engineer</p>
-                <button class="check-btn">Mark Found</button>
-            </div>
-
-            <!-- Card 7 -->
-            <div class="card" data-name="Dandelion (Mælkebøtte)" data-role="Early spring super-food for wild bees waking up from hibernation.">
-                <div class="card-icon">🌼</div>
-                <h3>Mælkebøtte</h3>
-                <p class="card-tagline">Early Bee Lifeline</p>
-                <button class="check-btn">Mark Found</button>
-            </div>
-
-            <!-- Card 8 -->
-            <div class="card" data-name="Woodlouse (Bænkebider)" data-role="Breaks down leaf litter and removes heavy metals from urban soil.">
-                <div class="card-icon">🪳</div>
-                <h3>Bænkebider</h3>
-                <p class="card-tagline">Soil Recycler</p>
-                <button class="check-btn">Mark Found</button>
-            </div>
-
-            <!-- Card 9 -->
-            <div class="card" data-name="Hedgehog (Pindsvin)" data-role="Natural garden helper that eats slugs, snails, and caterpillars.">
-                <div class="card-icon">🦔</div>
-                <h3>Pindsvin</h3>
-                <p class="card-tagline">Nighttime Slug Hunter</p>
-                <button class="check-btn">Mark Found</button>
-            </div>
-
-        </div>
-    </main>
-
-    <!-- Info Modal (Hidden by default, shown when clicking a card) -->
-    <div class="modal" id="infoModal">
-        <div class="modal-content">
-            <span class="close-btn" id="closeModal">&times;</span>
-            <h2 id="modalTitle">Species Name</h2>
-            <p id="modalRole">Ecological role description will appear here...</p>
-        </div>
-    </div>
-
-    <!-- We will link our JavaScript file here in Step 3 -->
-    <script src="script.js"></script>
-</body>
-</html>
+<main class="page-grid">
