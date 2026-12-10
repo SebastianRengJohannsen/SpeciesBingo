@@ -74,7 +74,7 @@ h1 span { color: var(--lime); font-style: italic; }
 .card-number { color: #97a094; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; }
 .card-icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px 50% 50% 50%; background: color-mix(in srgb, var(--card-accent, var(--green)) 12%, white); font-size: 1.4rem; }
 .card h3 { margin: 11px 0 3px; color: var(--green-dark); font-size: 1rem; font-weight: 700; }
-.card h3 span { color: var(--muted); font-size: 0.82rem; font-weight: 500; }
+.card h3 span { color: var(--muted); font-size: 0.78rem; font-style: italic; font-weight: 500; }
 .card-tagline { margin-bottom: 15px; color: var(--muted); font-size: 0.77rem; }
 .btn-row { margin-top: auto; display: flex; gap: 8px; }
 .btn { min-height: 36px; padding: 7px 11px; display: inline-flex; flex: 1; justify-content: center; align-items: center; gap: 6px; border: 1px solid transparent; border-radius: 3px; cursor: pointer; font-size: 0.72rem; font-weight: 700; transition: background 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease; }
