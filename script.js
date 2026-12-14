@@ -1,7 +1,7 @@
 const speciesNotes = {
 	1: {
 		name: 'Mejer', subtitle: 'Harvestman · Arachnid',
-		photo: { src: 'https://inaturalist-open-data.s3.amazonaws.com/photos/774076006/square.jpg', href: 'https://www.inaturalist.org/photos/774076006', alt: 'Common harvestman', credit: 'Coryn Fox Corvus · CC BY' },
+		photo: { src: 'https://inaturalist-open-data.s3.amazonaws.com/photos/774076006/large.jpg', href: 'https://www.inaturalist.org/photos/774076006', alt: 'Common harvestman', credit: 'Coryn Fox Corvus · CC BY' },
 		eww: 'Those long, delicate legs can make a harvestman look more alarming than it is.',
 		aha: 'Harvestmen are harmless to people. They feed on a varied menu of tiny invertebrates and decaying material, helping life cycle through the garden.',
 		tip: 'Leave leaf litter and a few sheltered, undisturbed corners where small ground-dwellers can hide.'
@@ -36,7 +36,7 @@ const speciesNotes = {
 	},
 	6: {
 		name: 'Regnorm', subtitle: 'Earthworm · Soil engineer',
-		photo: { src: 'https://inaturalist-open-data.s3.amazonaws.com/photos/774209088/square.jpg', href: 'https://www.inaturalist.org/photos/774209088', alt: 'Common earthworm', credit: 'JD DANIELS · CC BY' },
+		photo: { src: 'https://inaturalist-open-data.s3.amazonaws.com/photos/774209088/large.jpg', href: 'https://www.inaturalist.org/photos/774209088', alt: 'Common earthworm', credit: 'JD DANIELS · CC BY' },
 		eww: 'A damp earthworm appearing on a path may not be everyone’s favorite encounter.',
 		aha: 'Earthworms consume and mix organic matter, helping create channels and structure in many garden soils.',
 		tip: 'Keep soil covered with leaves or compost, and avoid digging or compacting it more than necessary.'
@@ -78,7 +78,7 @@ const speciesNotes = {
 	},
 	12: {
 		name: 'Løbebille', subtitle: 'Ground beetle · Night hunter',
-		photo: { src: 'https://inaturalist-open-data.s3.amazonaws.com/photos/774494291/square.jpg', href: 'https://www.inaturalist.org/photos/774494291', alt: 'Ground beetle', credit: 'Matt B · CC BY' },
+		photo: { src: 'https://inaturalist-open-data.s3.amazonaws.com/photos/774494291/large.jpg', href: 'https://www.inaturalist.org/photos/774494291', alt: 'Ground beetle', credit: 'Matt B · CC BY' },
 		eww: 'Ground beetles are quick, shiny, and often appear unexpectedly under a pot or stone.',
 		aha: 'Many ground beetles hunt other invertebrates, including some garden pests, while sheltering in cool ground cover.',
 		tip: 'Leave a few stones, logs, or leaf-covered edges undisturbed for daytime shelter.'
